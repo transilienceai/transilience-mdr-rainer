@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transilience Agentic Detections — Open-Source Claude Code Skills</title>
+  <meta name="description" content="Open-source Claude Code skills and modular vendor log plugins for detecting ARTEX, CyberStrikeAI, HexStrike, Cairn, Hermes, and Storm-0940 agentic attacks across AWS, Cloudflare, Azure/Entra, Okta, and Endpoint/EDR logs." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1629;
+      --surface-2: #151f38;
+      --border: #223052;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --crit: #fb7185;
+      --high: #fbbf24;
+      --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 15% -10%, rgba(56,189,248,.14), transparent 60%),
+                  radial-gradient(900px 500px at 85% 0%, rgba(129,140,248,.14), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7,11,20,.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); letter-spacing: .2px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 48px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
+      color: var(--accent); background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.3);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 18px 0 16px; letter-spacing: -.02em; }
+    .hero p.lead { font-size: 18px; color: var(--muted); max-width: 780px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #6366f1); border-color: transparent; color: #fff; }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .kpi span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+    .kpi strong { display: block; font-size: 26px; margin-top: 4px; }
+    section { padding: 48px 0; border-top: 1px solid rgba(34,48,82,.55); }
+    h2 { font-size: 28px; margin: 0 0 10px; letter-spacing: -.01em; }
+    .sec-sub { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
+    .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .code-wrap { position: relative; margin-top: 10px; }
+    pre {
+      margin: 0; padding: 14px 44px 14px 14px; border-radius: 10px;
+      background: #060a12; border: 1px solid #1c2845; color: #e2e8f0;
+      font-family: var(--mono); font-size: 12.5px; overflow-x: auto; line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 7px; padding: 4px 8px; font-size: 11px; cursor: pointer; font-family: var(--sans);
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+    .flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .flow-step { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .flow-num { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; }
+    .flow-step h4 { margin: 4px 0 6px; font-size: 15px; }
+    .flow-step p { margin: 0; font-size: 13px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(56,189,248,.16); color: var(--text); border-color: var(--accent); }
+    .vendor-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .vendor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .vendor-grid { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: var(--mono); letter-spacing: .3px;
+    }
+    .pill-crit { background: rgba(251,113,133,.15); color: var(--crit); border: 1px solid rgba(251,113,133,.35); }
+    .pill-high { background: rgba(251,191,36,.14); color: var(--high); border: 1px solid rgba(251,191,36,.35); }
+    .pill-tpse { background: rgba(56,189,248,.13); color: var(--accent); border: 1px solid rgba(56,189,248,.3); }
+    .pill-td { background: rgba(129,140,248,.16); color: #a5b4fc; border: 1px solid rgba(129,140,248,.35); }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .rule-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .rule-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .rule-id { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .rule-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .ack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    footer { padding: 36px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span> Transilience Agentic Detections</a>
+      <nav class="nav-links">
+        <a href="#install">Install</a>
+        <a href="#architecture">How It Works</a>
+        <a href="#vendors">Vendor Skills</a>
+        <a href="#rules">11 Rules</a>
+        <a href="#contribute">Contribute</a>
+        <a href="#acknowledgements">Acknowledgements</a>
+        <a href="https://github.com/transilienceai/transilience-mdr-rainer" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" style="border-top:none;">
+      <span class="eyebrow">MIT Open-Source · Claude Code Plugin Marketplace + SKILL.md</span>
+      <h1>Detect Autonomous Agentic Attacks Across Every Vendor Log</h1>
+      <p class="lead">
+        Modular Claude Code skills combining <strong>Transilience's 6 IP/UA-agnostic behavioral invariants</strong> with
+        <strong>5 MIT-licensed rule packs adapted from ThreatDefence/agentic-attack-detections</strong> to catch ARTEX,
+        CyberStrikeAI, HexStrike, Cairn, Hermes, and Storm-0940—deterministically first, with zero pip dependencies.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">Install in 1 Command</a>
+        <a class="btn" href="#vendors">Pick Your Vendor Logs</a>
+        <a class="btn" href="https://github.com/transilienceai/transilience-mdr-rainer" target="_blank" rel="noreferrer">View Repository ↗</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><span>Detection Rules</span><strong>11 Signatures</strong></div>
+        <div class="kpi"><span>Vendor Normalizer Skills</span><strong>5 Included</strong></div>
+        <div class="kpi"><span>External Python Deps</span><strong>0 (Stdlib Only)</strong></div>
+        <div class="kpi"><span>Epistemic Policy</span><strong>Unknown ≠ Green</strong></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Quick Start &amp; Installation</h2>
+      <p class="sec-sub">Works natively in Claude Code via Plugin Marketplace, across Antigravity / Codex / Cursor via <code>SKILL.md</code>, or standalone from any terminal.</p>
+      <div class="install-grid">
+        <div class="card">
+          <h3>1. Claude Code Plugin Marketplace</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0;">Install the core engine plus all five modular vendor log skills directly in Claude Code.</p>
+          <div class="code-wrap">
+            <pre id="code-claude">/plugin marketplace add transilienceai/transilience-mdr-rainer
+/plugin install agentic-detections@transilience-mdr-rainer</pre>
+            <button class="copy-btn" data-copy="code-claude">Copy</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>2. Cross-Agent Install (SKILL.md Standard)</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0;">Use the same portable skills inside Antigravity, Codex, Cursor, or Gemini CLI.</p>
+          <div class="code-wrap">
+            <pre id="code-npx">npx skills add transilienceai/transilience-mdr-rainer</pre>
+            <button class="copy-btn" data-copy="code-npx">Copy</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>3. Local Synthetic Smoke Test (No Cloud Creds)</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0;">Clone and verify all 11 rules and benign false-positive guards in under 2 seconds.</p>
+          <div class="code-wrap">
+            <pre id="code-smoke">git clone https://github.com/transilienceai/transilience-mdr-rainer.git
+cd transilience-mdr-rainer
+bash agentic/examples/run_smoke.sh</pre>
+            <button class="copy-btn" data-copy="code-smoke">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>How It Works: "System One First, LLM Last"</h2>
+      <p class="sec-sub">Never waste LLM tokens eyeballing raw megabyte logs. Deterministic scripts correlate and redact first; Claude focuses on business context, evidence gaps, and safe next steps.</p>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">STEP 01 · COLLECT</div>
+          <h4>Vendor Log Export</h4>
+          <p>Read-only export from AWS CloudTrail, Cloudflare Logpush, Entra/ARM, Okta, or EDR process logs.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 02 · NORMALIZE</div>
+          <h4>Vendor Plugin Skill</h4>
+          <p>Lightweight <code>normalize_*.py</code> maps vendor fields into <code>transilience.ai/agentic-telemetry/v1</code> JSONL.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 03 · DETECT</div>
+          <h4>Core 11-Rule Engine</h4>
+          <p><code>detect_agentic.py</code> strips secrets, preserves <code>[UNSIGNED_JWT_ALG_NONE]</code>, and scores all 11 rules offline.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 04 · TRIAGE</div>
+          <h4>Claude Honest Review</h4>
+          <p>Reviews ranked detections, keeps Impact/Likelihood <code>Unknown</code> until verified, and recommends containment checks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vendors">
+      <h2>Interactive Usage by Vendor</h2>
+      <p class="sec-sub">Pick a vendor log source below to copy the exact CLI pipeline and Claude Code prompt.</p>
+      <div class="tabs" id="vendor-tabs">
+        <button class="tab-btn active" data-vendor="aws">AWS CloudTrail &amp; GuardDuty</button>
+        <button class="tab-btn" data-vendor="cloudflare">Cloudflare HTTP / WAF</button>
+        <button class="tab-btn" data-vendor="azure">Azure ARM &amp; Entra ID</button>
+        <button class="tab-btn" data-vendor="okta">Okta System Log</button>
+        <button class="tab-btn" data-vendor="endpoint">Endpoint &amp; EDR</button>
+        <button class="tab-btn" data-vendor="cross">Cross-Vendor Sweep</button>
+      </div>
+      <div class="vendor-panel" id="vendor-panel"></div>
+    </section>
+
+    <section id="rules">
+      <h2>All 11 Agentic Detection Rules</h2>
+      <p class="sec-sub">Filter between Transilience's 6 IP/UA-agnostic behavioral invariants and the 5 MIT-licensed ThreatDefence detection packs.</p>
+      <div class="tabs" id="rule-filters">
+        <button class="tab-btn active" data-filter="all">All Rules (11)</button>
+        <button class="tab-btn" data-filter="tpse-behavioral">TPSE Behavioral (6)</button>
+        <button class="tab-btn" data-filter="threatdefence">ThreatDefence Pack (5)</button>
+      </div>
+      <div class="rules-grid" id="rules-grid"></div>
+    </section>
+
+    <section id="contribute">
+      <h2>Add a Community Vendor Plugin in 3 Files</h2>
+      <p class="sec-sub">Want to add CrowdStrike, GCP Cloud Audit, Palo Alto, QRadar, Splunk, Datadog, or Zeek? Contributors never need to modify the core engine.</p>
+      <div class="card">
+        <div class="code-wrap">
+          <pre id="code-contrib">agentic/skills/agentic-logs-&lt;vendor&gt;/
+├── SKILL.md                      # Safe read-only export commands &amp; vendor patterns
+├── agents/openai.yaml            # Display name &amp; default prompt
+└── scripts/normalize_&lt;vendor&gt;.py # Stdlib Python emitting envelope_schema.json
+
+# Validate before opening your PR:
+python3 -m py_compile agentic/skills/*/scripts/*.py
+python3 scripts/skill_linter.py
+python3 -m unittest discover -s agentic/tests -v</pre>
+          <button class="copy-btn" data-copy="code-contrib">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="acknowledgements">
+      <h2>Acknowledgements &amp; Research Credits</h2>
+      <p class="sec-sub">Open-source defense works because researchers share indicators and behavioral trade-craft openly. We gratefully acknowledge every upstream project and threat research team behind these detections:</p>
+      <div class="ack-grid">
+        <div class="card">
+          <h3>ThreatDefence — <code>agentic-attack-detections</code> (MIT)</h3>
+          <p style="color:var(--muted);font-size:13.5px;">
+            Core upstream catalog for framework User-Agents &amp; probe markers (ARTEX, AntiFox, HexStrike, CyberStrikeAI, Cairn, Hermes, Agent Zero, AI page readers), case-sensitive false-positive guards (<code>Cartex/1.0</code>), unsigned <code>alg:none</code> JWT signatures, AWS DryRun/AccessDenied &amp; Azure ARM validate Sigma correlations, Storm-0940 fixed-rhythm spray KQL hunts, and coding-agent CLI attack-tool rules.
+          </p>
+          <a href="https://github.com/ThreatDefence/agentic-attack-detections" target="_blank" rel="noreferrer">github.com/ThreatDefence/agentic-attack-detections ↗</a>
+        </div>
+        <div class="card">
+          <h3>Published Threat Intelligence</h3>
+          <p style="color:var(--muted);font-size:13.5px;">
+            Built on public field analyses from <strong>Microsoft Threat Intelligence</strong> (Storm-0940 ARTEX cadence),
+            <strong>Google Threat Intelligence Group</strong> (ARTEX &amp; offensive agentic frameworks),
+            <strong>Datadog Security Labs</strong> (ARTEX AWS sweeps), <strong>Elastic Security Labs</strong> (CyberStrikeAI machine-speed AWS creds),
+            <strong>Corelight</strong>, <strong>Cisco Talos</strong>, <strong>SOC Prime</strong>, <strong>Censys</strong>, and <strong>ReversingLabs</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Transilience AI (TPSE)</h3>
+          <p style="color:var(--muted);font-size:13.5px;">
+            Six IP/UA-rotation-resilient behavioral invariants, boundary secret redaction, the canonical <code>transilience.ai/agentic-telemetry/v1</code> envelope, and the <strong>"Unknown is not green"</strong> epistemic triage contract powering both these local skills and TPSE's continuous MDR rooms.
+          </p>
+          <a href="https://www.transilience.ai" target="_blank" rel="noreferrer">transilience.ai ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>MIT License · Built by Transilience AI &amp; the open-source security community.</span>
+      <span>For authorized MDR, threat hunting, and incident response only.</span>
+    </div>
+  </footer>
+
+  <script>
+    const VENDORS = {
+      aws: {
+        title: "AWS CloudTrail & GuardDuty (agentic-logs-aws)",
+        desc: "Catches EC2 DryRun permission bursts, AccessDenied API sweeps, machine-speed GetCallerIdentity -> GetSecretValue/SendCommand chains, ARTEX CloudTrail UAs, and canary trips.",
+        cli: `# 1. Safe read-only CloudTrail export\naws cloudtrail lookup-events --profile readonly --max-results 200 --output json > cloudtrail.json\n\n# 2. Normalize & run 11-rule detector\npython3 agentic/skills/agentic-logs-aws/scripts/normalize_aws.py -i cloudtrail.json -o aws.jsonl\npython3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py -i aws.jsonl --md-out aws_report.md`,
+        prompt: `Use $agentic-logs-aws to normalize ./cloudtrail.json and run $agentic-detections-core. Highlight any DryRun bursts, AccessDenied sweeps, or kill-chain compression and list what evidence is still needed before containment.`
+      },
+      cloudflare: {
+        title: "Cloudflare HTTP, WAF & Workers Logpush (agentic-logs-cloudflare)",
+        desc: "Catches ARTEX/AntiFox/HexStrike/CyberStrikeAI/Cairn/Hermes User-Agents, probe paths, x-artx-key headers, unsigned alg:none JWTs, AI page-reader + attack pairing, and single-IP UA bursts.",
+        cli: `python3 agentic/skills/agentic-logs-cloudflare/scripts/normalize_cloudflare.py -i cf_http.jsonl -o cf.jsonl\npython3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py -i cf.jsonl --md-out cf_report.md`,
+        prompt: `Use $agentic-logs-cloudflare to normalize ./cf_http.jsonl and run $agentic-detections-core. Separate confirmed framework fingerprints and unsigned JWT probes from dual-use AI page readers.`
+      },
+      azure: {
+        title: "Azure Activity ARM & Microsoft Entra ID (agentic-logs-azure-entra)",
+        desc: "Catches Storm-0940 robotic 1-3s fixed-rhythm password sprays (ResultType 50053), ARM deployments/validate sweeps, Kudu capability probes, and multi-target Service Principal fan-out.",
+        cli: `python3 agentic/skills/agentic-logs-azure-entra/scripts/normalize_azure_entra.py -i entra_and_arm.jsonl -o azure.jsonl\npython3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py -i azure.jsonl --md-out azure_report.md`,
+        prompt: `Use $agentic-logs-azure-entra on ./entra_and_arm.jsonl and pass to $agentic-detections-core to check for fixed-rhythm password sprays and ARM validate sweeps.`
+      },
+      okta: {
+        title: "Okta System Log (agentic-logs-okta)",
+        desc: "Catches fixed-rhythm user.session.start password sprays, account lockout waves, multi-User-Agent bursts from a single IP, and adaptive OAuth client pivoting.",
+        cli: `python3 agentic/skills/agentic-logs-okta/scripts/normalize_okta.py -i okta_system_log.json -o okta.jsonl\npython3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py -i okta.jsonl --md-out okta_report.md`,
+        prompt: `Use $agentic-logs-okta to normalize ./okta_system_log.json and run $agentic-detections-core to detect fixed-rhythm sprays and UA-family rotation bursts.`
+      },
+      endpoint: {
+        title: "Endpoint & EDR Process Telemetry (agentic-logs-endpoint)",
+        desc: "Catches AI coding-agent CLIs (Claude Code, Codex, Qwen Code, Kimi CLI, opencode) spawning offensive binaries/scripts (nuclei, sqlmap, ffuf, nmap, hydra, impacket) with zero FP on normal pytest/dev runs.",
+        cli: `python3 agentic/skills/agentic-logs-endpoint/scripts/normalize_endpoint.py -i edr_processes.jsonl -o edr.jsonl\npython3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py -i edr.jsonl --md-out edr_report.md`,
+        prompt: `Use $agentic-logs-endpoint to normalize ./edr_processes.jsonl and run $agentic-detections-core to find any AI coding-agent CLI spawning offensive security tools.`
+      },
+      cross: {
+        title: "Cross-Vendor Correlation Sweep (All Planes Together)",
+        desc: "Correlates AWS + Cloudflare + Azure/Entra + Okta + Endpoint in one timeline to catch sub-15-minute kill-chain compression spanning multiple vendor silos.",
+        cli: `python3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py \\\n  -i aws.jsonl -i cf.jsonl -i azure.jsonl -i okta.jsonl -i edr.jsonl \\\n  --json-out cross_findings.json \\\n  --md-out cross_triage_report.md`,
+        prompt: `Normalize our AWS, Cloudflare, Entra, Okta, and EDR exports using their vendor skills, then run $agentic-detections-core across all five files together to find cross-plane kill chains.`
+      }
+    };
+
+    const RULES = [
+      { id: "AGENTIC_FRAMEWORK_FINGERPRINT", label: "Agentic Framework Fingerprint", pack: "threatdefence", sev: "critical", mitre: "T1595 · T1190", desc: "ARTEX, AntiFox, HexStrike, CyberStrikeAI, Cairn, Hermes UAs, scanner UAs, probe markers, WSUS-from-internet, and AI page-reader + attack pairing (with case-sensitive guards like Cartex/1.0)." },
+      { id: "AGENTIC_UNSIGNED_JWT_PROBE", label: "Unsigned JWT (alg:none) Probe", pack: "threatdefence", sev: "critical", mitre: "T1190 · T1550", desc: "Case-sensitive detection of unsigned alg:none JWT probes in URI, headers, or auth payloads—preserved safely as [UNSIGNED_JWT_ALG_NONE] during secret redaction." },
+      { id: "AGENTIC_CLOUD_PERMISSION_SWEEP", label: "Cloud DryRun & AccessDenied Sweep", pack: "threatdefence", sev: "high", mitre: "T1580 · T1098.001", desc: "AWS EC2 DryRun bursts, AWS AccessDenied API sweeps, Azure ARM deployments/validate & Kudu sweeps, and machine-speed cloud credential/foothold chains." },
+      { id: "AGENTIC_FIXED_RHYTHM_SPRAY", label: "Fixed-Rhythm Spray & UA Burst", pack: "threatdefence", sev: "high", mitre: "T1110.003 · T1078", desc: "Storm-0940 robotic 1-3s median-gap password sprays across >=4 targets, or single-IP multi-User-Agent rotation bursts (>=4 UAs with friction)." },
+      { id: "AGENTIC_CLI_ATTACK_TOOL_SPAWN", label: "AI Agent CLI Spawning Attack Tool", pack: "threatdefence", sev: "critical", mitre: "T1059 · T1046", desc: "Coding-agent CLI (Claude Code, Codex, Qwen Code, Kimi CLI, opencode) invoking nuclei, sqlmap, ffuf, nmap, hydra, impacket, or container registry write-test probes." },
+      { id: "AGENTIC_VELOCITY_BURST", label: "Velocity Burst", pack: "tpse-behavioral", sev: "critical", mitre: "T1580 · T1555.006", desc: "Machine-speed high-diversity enumeration (>=20 ops across >=4 actions in <=5m) or rapid secret/vault sweeps (>=8 secret reads), IP & UA agnostic." },
+      { id: "AGENTIC_ADAPTIVE_PIVOT_LOOP", label: "Adaptive Pivot Loop", pack: "tpse-behavioral", sev: "high", mitre: "T1580 · T1078.004", desc: "DENY / 401 / 403 / AccessDenied followed within <=60s by mutated actions or alternate targets (filtering out dumb identical retries)." },
+      { id: "AGENTIC_KILL_CHAIN_COMPRESSION", label: "Kill-Chain Compression (<15m)", pack: "tpse-behavioral", sev: "critical", mitre: "T1078 · T1530", desc: "Three or more distinct kill-chain stages (Secret Discovery -> Auth -> Recon -> DryRun -> PrivEsc -> Exfil) compressed inside <=15 minutes." },
+      { id: "MULTI_TENANT_SP_FANOUT", label: "Multi-Tenant / Target SP Fan-Out", pack: "tpse-behavioral", sev: "high", mitre: "T1078.004 · T1021", desc: "Non-interactive service principal or automation sweeping >=3 distinct targets or tenants with auth or error friction." },
+      { id: "AGENTIC_CANARY_TRIP", label: "Canary / Honeytoken Trip", pack: "tpse-behavioral", sev: "critical", mitre: "T1552 · T1580", desc: "Direct touch against a decoy secret, canary IAM role, or honeytoken path placed along an attack choke point." },
+      { id: "ARTEX_CONTROL_PLANE_ANOMALY", label: "Cross-Stack Control-Plane Anomaly", pack: "tpse-behavioral", sev: "high", mitre: "T1562", desc: "Active cross-stack error bursts, STS AccessDenied, malformed collector state, or stale telemetry cursors." }
+    ];
+
+    function bindCopy(root = document) {
+      root.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const el = document.getElementById(btn.dataset.copy);
+          if (!el) return;
+          await navigator.clipboard.writeText(el.textContent);
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => btn.textContent = orig, 1400);
+        };
+      });
+    }
+
+    function renderVendor(key) {
+      const v = VENDORS[key];
+      const panel = document.getElementById("vendor-panel");
+      panel.innerHTML = `
+        <h3 style="margin:0 0 6px;font-size:19px;">${v.title}</h3>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:14px;">${v.desc}</p>
+        <div class="vendor-grid">
+          <div>
+            <strong style="font-size:13px;color:var(--accent);">CLI Pipeline (Deterministic)</strong>
+            <div class="code-wrap">
+              <pre id="v-cli"></pre>
+              <button class="copy-btn" data-copy="v-cli">Copy</button>
+            </div>
+          </div>
+          <div>
+            <strong style="font-size:13px;color:var(--accent-2);">Claude Code Prompt</strong>
+            <div class="code-wrap">
+              <pre id="v-prompt" style="white-space:pre-wrap;"></pre>
+              <button class="copy-btn" data-copy="v-prompt">Copy</button>
+            </div>
+          </div>
+        </div>`;
+      panel.querySelector("#v-cli").textContent = v.cli;
+      panel.querySelector("#v-prompt").textContent = v.prompt;
+      bindCopy(panel);
+    }
+
+    function renderRules(filter) {
+      const grid = document.getElementById("rules-grid");
+      const items = filter === "all" ? RULES : RULES.filter(r => r.pack === filter);
+      grid.innerHTML = items.map(r => `
+        <article class="rule-card">
+          <div class="rule-head">
+            <span class="rule-id">${r.id}</span>
+            <div>
+              <span class="pill ${r.sev === "critical" ? "pill-crit" : "pill-high"}">${r.sev.toUpperCase()}</span>
+              <span class="pill ${r.pack === "threatdefence" ? "pill-td" : "pill-tpse"}">${r.pack === "threatdefence" ? "ThreatDefence" : "TPSE"}</span>
+            </div>
+          </div>
+          <strong style="font-size:15px;">${r.label}</strong>
+          <p>${r.desc}</p>
+          <span style="font-family:var(--mono);font-size:11px;color:#64748b;">MITRE ATT&amp;CK: ${r.mitre}</span>
+        </article>`).join("");
+    }
+
+    document.querySelectorAll("#vendor-tabs .tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#vendor-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVendor(btn.dataset.vendor);
+      };
+    });
+    document.querySelectorAll("#rule-filters .tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#rule-filters .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRules(btn.dataset.filter);
+      };
+    });
+
+    renderVendor("aws");
+    renderRules("all");
+    bindCopy();
+  </script>
+</body>
+</html>

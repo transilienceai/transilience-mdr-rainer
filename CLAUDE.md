@@ -6,6 +6,7 @@ Open-source Claude Code skills for authorized MDR, AWS CloudTrail investigation,
 
 Skills are grouped by lifecycle stage; each stage is a Claude Code plugin in `.claude-plugin/marketplace.json`.
 
+- `agentic/skills/` - Agentic attack detections (core 11-rule TPSE + ThreatDefence engine plus modular vendor log normalizer skills for AWS, Cloudflare, Azure/Entra, Okta, and Endpoint/EDR).
 - `detection/skills/` - Continuous detection & posture (CloudTrail baseline + detection specs; shadow-AI for AWS VPC Flow, Git, Google Workspace).
 - `chaining/skills/` - Proactive attack-path chaining (collect exposure/identity/crown-jewel graph, merge, enumerate scored kill chains to crown jewels, correlate live threats, package red-team reports). Keep the 8 skills co-located: the shared primitive KB resolves by sibling path.
 - `investigation/skills/` - Later-moment / post-incident examination (CloudTrail evidence packaging + triage; home for the AWS IR/forensics suite).

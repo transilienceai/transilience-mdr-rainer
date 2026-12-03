@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Logs: Okta System Log"
+  short_description: "Normalize Okta System Logs for agentic spray and pivot detection"
+  default_prompt: "Use $agentic-logs-okta to normalize this Okta System Log export and run $agentic-detections-core."

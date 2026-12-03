@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Logs: AWS CloudTrail & GuardDuty"
+  short_description: "Normalize AWS CloudTrail and GuardDuty logs for agentic detection"
+  default_prompt: "Use $agentic-logs-aws to normalize this AWS CloudTrail or GuardDuty export and pass it to $agentic-detections-core."

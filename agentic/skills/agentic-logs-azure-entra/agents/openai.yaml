@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Logs: Azure & Entra ID"
+  short_description: "Normalize Azure Activity and Entra ID sign-in logs for agentic detection"
+  default_prompt: "Use $agentic-logs-azure-entra to normalize these Azure/Entra logs and run $agentic-detections-core."

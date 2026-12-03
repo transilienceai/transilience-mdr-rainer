@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Logs: Cloudflare HTTP & WAF"
+  short_description: "Normalize Cloudflare Logpush HTTP/WAF logs for agentic detection"
+  default_prompt: "Use $agentic-logs-cloudflare to normalize this Cloudflare HTTP/WAF JSONL log export and run $agentic-detections-core."

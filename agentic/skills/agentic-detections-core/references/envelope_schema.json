@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://transilience.ai/schemas/agentic-telemetry/v1.json",
+  "title": "Agentic Detections Canonical Telemetry Envelope",
+  "description": "Vendor-neutral metadata-only JSONL event envelope emitted by vendor log normalizers and consumed by detect_agentic.py.",
+  "type": "object",
+  "required": ["eventId", "ts", "sourcePlane", "service", "actor", "action", "target", "outcome"],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "ts": { "type": "string", "format": "date-time" },
+    "sourcePlane": { "type": "string", "enum": ["aws", "azure", "cloudflare", "okta", "endpoint", "network", "edge", "siem"] },
+    "service": { "type": "string", "maxLength": 80 },
+    "actor": { "type": "string", "maxLength": 160 },
+    "action": { "type": "string", "maxLength": 160 },
+    "target": { "type": "string", "maxLength": 200 },
+    "outcome": { "type": "string", "enum": ["ALLOW", "DENY", "ERROR", "WARN"] },
+    "statusCode": { "type": ["integer", "null"] },
+    "sourceIp": { "type": "string", "maxLength": 64 },
+    "userAgent": { "type": "string", "maxLength": 160 },
+    "summary": { "type": "string", "maxLength": 320 }
+  },
+  "additionalProperties": false
+}

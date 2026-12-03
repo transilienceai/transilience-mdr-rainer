@@ -12,6 +12,7 @@ env/
 /outputs/
 projects/*/outputs/*
 !projects/*/outputs/README.md
+agentic/outputs/*
 
 # Evidence, logs, and raw exports.
 evidence/
