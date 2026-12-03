@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "transilience.ai/agentic-rule-catalog/v1",
+  "license": "MIT",
+  "attributions": [
+    {
+      "name": "ThreatDefence / agentic-attack-detections",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "license": "MIT",
+      "scope": "Framework User-Agents, probe paths/headers, unsigned alg:none JWT probes, AWS DryRun & AccessDenied sweeps, Azure ARM validate sweeps, Storm-0940 fixed-rhythm password sprays, UA-family rotation bursts, and coding-agent CLI attack-tool spawn rules."
+    },
+    {
+      "name": "Published Threat Intelligence Research",
+      "references": [
+        "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+        "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+        "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
+        "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "AGENTIC_VELOCITY_BURST",
+      "label": "Velocity Burst",
+      "pack": "tpse-behavioral",
+      "severity": "critical",
+      "mitre": ["T1580", "T1555.006"],
+      "description": "Machine-speed high-diversity API enumeration (>=20 ops across >=4 distinct actions in <=5m) or rapid secret/vault sweep (>=8 secret reads)."
+    },
+    {
+      "id": "AGENTIC_ADAPTIVE_PIVOT_LOOP",
+      "label": "Adaptive Pivot Loop",
+      "pack": "tpse-behavioral",
+      "severity": "high",
+      "mitre": ["T1580", "T1078.004"],
+      "description": "DENY / 401 / 403 / AccessDenied followed within <=60s by mutated actions or alternate targets across >=3 linked events (ignores dumb identical retries)."
+    },
+    {
+      "id": "AGENTIC_KILL_CHAIN_COMPRESSION",
+      "label": "Kill-Chain Compression (<15m)",
+      "pack": "tpse-behavioral",
+      "severity": "critical",
+      "mitre": ["T1078", "T1580", "T1098", "T1530"],
+      "description": "Three or more distinct kill-chain stages (Secret Discovery -> Auth -> Recon -> DryRun -> PrivEsc -> Exfil) compressed inside <=15 minutes."
+    },
+    {
+      "id": "MULTI_TENANT_SP_FANOUT",
+      "label": "Multi-Tenant / Multi-Target SP Fan-Out",
+      "pack": "tpse-behavioral",
+      "severity": "high",
+      "mitre": ["T1078.004", "T1021"],
+      "description": "Non-interactive principal or automation sweeping >=3 distinct targets/tenants with auth or error friction."
+    },
+    {
+      "id": "AGENTIC_CANARY_TRIP",
+      "label": "Canary / Honeytoken Trip",
+      "pack": "tpse-behavioral",
+      "severity": "critical",
+      "mitre": ["T1552", "T1580"],
+      "description": "Direct touch against a decoy secret, canary IAM role, or honeytoken path."
+    },
+    {
+      "id": "ARTEX_CONTROL_PLANE_ANOMALY",
+      "label": "Cross-Stack Control-Plane Anomaly",
+      "pack": "tpse-behavioral",
+      "severity": "high",
+      "mitre": ["T1562"],
+      "description": "Active error burst, STS AccessDenied, malformed state DB, stale collector cursor, or broken telemetry feed."
+    },
+    {
+      "id": "AGENTIC_FRAMEWORK_FINGERPRINT",
+      "label": "Agentic Framework Fingerprint",
+      "pack": "threatdefence",
+      "severity": "critical",
+      "mitre": ["T1595", "T1190"],
+      "description": "ThreatDefence WAF/Sigma/Suricata match for ARTEX, AntiFox, HexStrike, CyberStrikeAI, Cairn, Hermes UAs, scanner UAs, probe markers, WSUS-from-internet, or AI page-reader + attack traffic pairing (with case-sensitive false-positive guards)."
+    },
+    {
+      "id": "AGENTIC_UNSIGNED_JWT_PROBE",
+      "label": "Unsigned JWT (alg:none) Probe",
+      "pack": "threatdefence",
+      "severity": "critical",
+      "mitre": ["T1190", "T1550"],
+      "description": "ThreatDefence Suricata/Sigma match for unsigned alg:none JWT tokens in request URI, headers, or auth payloads, preserved safely through boundary secret redaction."
+    },
+    {
+      "id": "AGENTIC_CLOUD_PERMISSION_SWEEP",
+      "label": "Cloud DryRun & AccessDenied Sweep",
+      "pack": "threatdefence",
+      "severity": "high",
+      "mitre": ["T1580", "T1098.001", "T1651"],
+      "description": "ThreatDefence AWS EC2 DryRun burst, AWS AccessDenied API sweep, Azure ARM deployments/validate or Kudu sweep, or machine-speed cloud credential/foothold chain."
+    },
+    {
+      "id": "AGENTIC_FIXED_RHYTHM_SPRAY",
+      "label": "Fixed-Rhythm Spray & UA Burst",
+      "pack": "threatdefence",
+      "severity": "high",
+      "mitre": ["T1110.003", "T1078"],
+      "description": "ThreatDefence Storm-0940 robotic 1-3s password spray cadence across >=4 targets or single-IP multi-User-Agent rotation burst (>=4 UAs with friction)."
+    },
+    {
+      "id": "AGENTIC_CLI_ATTACK_TOOL_SPAWN",
+      "label": "AI Agent CLI Spawning Attack Tool",
+      "pack": "threatdefence",
+      "severity": "critical",
+      "mitre": ["T1059", "T1046"],
+      "description": "ThreatDefence Sigma/KQL match for coding-agent CLI (Claude Code, Codex, Qwen Code, Kimi CLI, opencode) invoking offensive security tools or container registry write-test probes."
+    }
+  ]
+}

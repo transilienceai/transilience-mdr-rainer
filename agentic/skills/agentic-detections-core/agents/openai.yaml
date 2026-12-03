@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Detections Core"
+  short_description: "Detect ARTEX and autonomous agentic attacks across normalized logs"
+  default_prompt: "Use $agentic-detections-core to run the 11 deterministic TPSE and ThreatDefence agentic attack rules over these normalized logs and produce an evidence-backed triage report."

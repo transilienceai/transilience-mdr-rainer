@@ -1,7 +1,25 @@
 {
-  "name": "Cloud Detection",
-  "description": "Claude Code skills for cloud threat detection, shadow-AI discovery, later-moment (post-incident) investigation, shared collection, and reporting across AWS, Git, and Google Workspace.",
+  "name": "Transilience MDR & Agentic Detections",
+  "description": "Open-source Claude Code skills for agentic attack detection (ARTEX, CyberStrikeAI, HexStrike, Cairn, Hermes, Storm-0940), cloud threat detection, shadow-AI discovery, attack-path chaining, post-incident investigation, collection, and reporting.",
   "plugins": [
+    {
+      "name": "agentic-detections",
+      "path": "agentic",
+      "description": "Core 11-rule behavioral + ThreatDefence agentic attack detection engine paired with modular vendor log skills for AWS CloudTrail/GuardDuty, Cloudflare WAF/HTTP, Azure/Entra ID, Okta System Log, and Endpoint/EDR telemetry.",
+      "tags": [
+        "agentic-ai",
+        "artex",
+        "threatdefence",
+        "detection-engineering",
+        "aws",
+        "cloudflare",
+        "azure",
+        "okta",
+        "endpoint",
+        "mdr",
+        "soc"
+      ]
+    },
     {
       "name": "cloud-detection",
       "path": "detection",

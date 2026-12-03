@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Logs: Endpoint & EDR"
+  short_description: "Normalize EDR process logs to detect AI CLIs spawning attack tools"
+  default_prompt: "Use $agentic-logs-endpoint to normalize these EDR process creation logs and run $agentic-detections-core."
