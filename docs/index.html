@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Transilience Agentic Detections — Open-Source Claude Code Skills</title>
-  <meta name="description" content="Open-source Claude Code skills and modular vendor log plugins for detecting ARTEX, CyberStrikeAI, HexStrike, Cairn, Hermes, and Storm-0940 agentic attacks across AWS, Cloudflare, Azure/Entra, Okta, and Endpoint/EDR logs." />
+  <title>Agentic AI Attack Detection Rules | Transilience AI</title>
+  <meta name="description" content="Explore 11 open-source detection rules and Claude Code skills for agentic AI attacks across AWS, Cloudflare, Azure, Microsoft Entra ID, Okta, and EDR logs." />
+  <link rel="canonical" href="https://transilienceai.github.io/transilience-mdr-rainer/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Transilience AI" />
+  <meta property="og:title" content="Agentic AI Attack Detection Rules | Transilience AI" />
+  <meta property="og:description" content="Explore 11 open-source detection rules and Claude Code skills for agentic AI attacks across AWS, Cloudflare, Azure, Microsoft Entra ID, Okta, and EDR logs." />
+  <meta property="og:url" content="https://transilienceai.github.io/transilience-mdr-rainer/" />
+  <meta property="og:image" content="https://www.transilience.ai/og?title=Agentic%20AI%20Attack%20Detection%20Rules&amp;description=11%20open-source%20detections%20across%20cloud%2C%20identity%2C%20and%20endpoint%20logs." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Transilience AI graphic for 11 agentic AI attack detection rules" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agentic AI Attack Detection Rules | Transilience AI" />
+  <meta name="twitter:description" content="Explore 11 open-source detection rules and Claude Code skills for agentic AI attacks across AWS, Cloudflare, Azure, Microsoft Entra ID, Okta, and EDR logs." />
+  <meta name="twitter:image" content="https://www.transilience.ai/og?title=Agentic%20AI%20Attack%20Detection%20Rules&amp;description=11%20open-source%20detections%20across%20cloud%2C%20identity%2C%20and%20endpoint%20logs." />
+  <meta name="twitter:image:alt" content="Transilience AI graphic for 11 agentic AI attack detection rules" />
   <style>
     :root {
       --bg: #070b14;
@@ -138,7 +153,7 @@
   <main id="top" class="wrap">
     <section class="hero" style="border-top:none;">
       <span class="eyebrow">MIT Open-Source · Claude Code Plugin Marketplace + SKILL.md</span>
-      <h1>Detect Autonomous Agentic Attacks Across Every Vendor Log</h1>
+      <h1>Detect Agentic AI Attacks Across Cloud, Identity, and Endpoint Logs</h1>
       <p class="lead">
         Modular Claude Code skills combining <strong>Transilience's 6 IP/UA-agnostic behavioral invariants</strong> with
         <strong>5 MIT-licensed rule packs adapted from ThreatDefence/agentic-attack-detections</strong> to catch ARTEX,
@@ -147,7 +162,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="#install">Install in 1 Command</a>
         <a class="btn" href="#vendors">Pick Your Vendor Logs</a>
-        <a class="btn" href="https://github.com/transilienceai/transilience-mdr-rainer" target="_blank" rel="noreferrer">View Repository ↗</a>
+        <a class="btn" href="https://github.com/transilienceai/transilience-mdr-rainer" target="_blank" rel="noreferrer">View the Claude Code Skills on GitHub ↗</a>
       </div>
       <div class="kpi-grid">
         <div class="kpi"><span>Detection Rules</span><strong>11 Signatures</strong></div>
@@ -271,12 +286,12 @@ python3 -m unittest discover -s agentic/tests -v</pre>
           <p style="color:var(--muted);font-size:13.5px;">
             Core upstream catalog for framework User-Agents &amp; probe markers (ARTEX, AntiFox, HexStrike, CyberStrikeAI, Cairn, Hermes, Agent Zero, AI page readers), case-sensitive false-positive guards (<code>Cartex/1.0</code>), unsigned <code>alg:none</code> JWT signatures, AWS DryRun/AccessDenied &amp; Azure ARM validate Sigma correlations, Storm-0940 fixed-rhythm spray KQL hunts, and coding-agent CLI attack-tool rules.
           </p>
-          <a href="https://github.com/ThreatDefence/agentic-attack-detections" target="_blank" rel="noreferrer">github.com/ThreatDefence/agentic-attack-detections ↗</a>
+          <a href="https://github.com/ThreatDefence/agentic-attack-detections" target="_blank" rel="noreferrer">Explore ThreatDefence’s agentic attack detection rules ↗</a>
         </div>
         <div class="card">
           <h3>Published Threat Intelligence</h3>
           <p style="color:var(--muted);font-size:13.5px;">
-            Built on public field analyses from <strong>Microsoft Threat Intelligence</strong> (Storm-0940 ARTEX cadence),
+            Built on public field analyses from <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">Microsoft Threat Intelligence’s analysis of Storm-0940’s use of ARTEX</a>,
             <strong>Google Threat Intelligence Group</strong> (ARTEX &amp; offensive agentic frameworks),
             <strong>Datadog Security Labs</strong> (ARTEX AWS sweeps), <strong>Elastic Security Labs</strong> (CyberStrikeAI machine-speed AWS creds),
             <strong>Corelight</strong>, <strong>Cisco Talos</strong>, <strong>SOC Prime</strong>, <strong>Censys</strong>, and <strong>ReversingLabs</strong>.
@@ -287,9 +302,14 @@ python3 -m unittest discover -s agentic/tests -v</pre>
           <p style="color:var(--muted);font-size:13.5px;">
             Six IP/UA-rotation-resilient behavioral invariants, boundary secret redaction, the canonical <code>transilience.ai/agentic-telemetry/v1</code> envelope, and the <strong>"Unknown is not green"</strong> epistemic triage contract powering both these local skills and TPSE's continuous MDR rooms.
           </p>
-          <a href="https://www.transilience.ai" target="_blank" rel="noreferrer">transilience.ai ↗</a>
+          <a href="https://www.transilience.ai/">Visit Transilience AI</a>
         </div>
       </div>
+    </section>
+    <section id="demo">
+      <h2>See Detection and Response in Action</h2>
+      <p class="sec-sub">See how Transilience brings cloud, identity, and endpoint signals together in a single investigation.</p>
+      <a class="btn btn-primary" href="https://www.transilience.ai/platforms/detection-response">Book a Detection and Response Demo</a>
     </section>
   </main>
 
