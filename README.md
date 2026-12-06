@@ -9,7 +9,7 @@
 
 **Open-source Claude Code skills and modular vendor log plugins for detecting autonomous AI / agentic attacks (ARTEX, CyberStrikeAI, HexStrike, Cairn, Hermes, Storm-0940), AWS CloudTrail MDR, shadow-AI discovery, and attack-path chaining.**
 
-[Interactive Usage Page](https://transilienceai.github.io/transilience-mdr-rainer/) | [Agentic Detections Guide](docs/agentic-detections.md) | [Quick Start](#quick-start) | [Vendor Plugins](#agentic-detections-core--vendor-log-plugins) | [Acknowledgements](#acknowledgements--sources) | [Contributing](CONTRIBUTING.md)
+[Interactive Usage Page](https://transilienceai.github.io/transilience-mdr-rainer/) | [Free Hosted Threat Tester](https://agentic-threat-tester.transilience.dev) | [Agentic Detections Guide](docs/agentic-detections.md) | [Quick Start](#quick-start) | [Vendor Plugins](#agentic-detections-core--vendor-log-plugins) | [Acknowledgements](#acknowledgements--sources) | [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -81,6 +81,7 @@ The **`agentic/`** plugin separates the **deterministic 11-rule core detection e
 | [`agentic-logs-azure-entra`](agentic/skills/agentic-logs-azure-entra/SKILL.md) | Entra ID `SigninLogs` / `AADNonInteractiveUserSignInLogs` & Azure Activity ARM | Storm-0940 fixed-rhythm password sprays (`1-3s` gap, `ResultType 50053`), ARM `deployments/validate` & Kudu sweeps, multi-target SP fan-out |
 | [`agentic-logs-okta`](agentic/skills/agentic-logs-okta/SKILL.md) | Okta System Log JSON / JSONL | Fixed-rhythm `user.session.start` sprays & account lockouts, multi-UA rotation bursts, adaptive auth pivots |
 | [`agentic-logs-endpoint`](agentic/skills/agentic-logs-endpoint/SKILL.md) | Defender XDR `DeviceProcessEvents`, SentinelOne, CrowdStrike, Linux `auditd` | Coding-agent CLIs (`claude-code`, `codex`, `qwen-code`, `kimi-cli`, `opencode`, `--dangerously-skip-permissions`, `--yolo`) spawning `nuclei`, `sqlmap`, `ffuf`, `nmap`, `hydra`, `impacket`, etc. |
+| [`agentic-aws-outside-in`](agentic/skills/agentic-aws-outside-in/SKILL.md) | 14 zero-name AWS public catalogs + `crt.sh`/CertSpotter CT logs + DNS DoH + Web HTML S3 mining | Public EBS/AMI/RDS/Aurora/DocumentDB/Neptune/Redshift snapshots, SSM docs, PrivateLink, ECR Public, SAR, Image Builder, CloudFormation, dangling S3 CNAME takeovers, and sample S3 key correlation (zero target-account setup) |
 
 ### End-to-End Cross-Vendor Pipeline Example
 

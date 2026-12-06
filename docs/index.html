@@ -141,7 +141,8 @@
       <nav class="nav-links">
         <a href="#install">Install</a>
         <a href="#architecture">How It Works</a>
-        <a href="#vendors">Vendor Skills</a>
+        <a href="#vendors">Skills &amp; Usage</a>
+        <a href="#outside-in">Outside-In Probe</a>
         <a href="#rules">11 Rules</a>
         <a href="#contribute">Contribute</a>
         <a href="#acknowledgements">Acknowledgements</a>
@@ -161,13 +162,14 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#install">Install in 1 Command</a>
-        <a class="btn" href="#vendors">Pick Your Vendor Logs</a>
+        <a class="btn" href="#outside-in">AWS Outside-In + OSINT Probe</a>
+        <a class="btn" href="https://agentic-threat-tester.transilience.dev" target="_blank" rel="noreferrer">Try Free Hosted Tester ↗</a>
         <a class="btn" href="https://github.com/transilienceai/transilience-mdr-rainer" target="_blank" rel="noreferrer">View the Claude Code Skills on GitHub ↗</a>
       </div>
       <div class="kpi-grid">
         <div class="kpi"><span>Detection Rules</span><strong>11 Signatures</strong></div>
-        <div class="kpi"><span>Vendor Normalizer Skills</span><strong>5 Included</strong></div>
-        <div class="kpi"><span>External Python Deps</span><strong>0 (Stdlib Only)</strong></div>
+        <div class="kpi"><span>Agentic Skills</span><strong>7 Included</strong></div>
+        <div class="kpi"><span>Zero-Name AWS Catalogs</span><strong>14 + crt.sh &amp; DNS</strong></div>
         <div class="kpi"><span>Epistemic Policy</span><strong>Unknown ≠ Green</strong></div>
       </div>
     </section>
@@ -238,6 +240,7 @@ bash agentic/examples/run_smoke.sh</pre>
       <p class="sec-sub">Pick a vendor log source below to copy the exact CLI pipeline and Claude Code prompt.</p>
       <div class="tabs" id="vendor-tabs">
         <button class="tab-btn active" data-vendor="aws">AWS CloudTrail &amp; GuardDuty</button>
+        <button class="tab-btn" data-vendor="outsidein">AWS Outside-In + crt.sh &amp; DNS</button>
         <button class="tab-btn" data-vendor="cloudflare">Cloudflare HTTP / WAF</button>
         <button class="tab-btn" data-vendor="azure">Azure ARM &amp; Entra ID</button>
         <button class="tab-btn" data-vendor="okta">Okta System Log</button>
@@ -245,6 +248,42 @@ bash agentic/examples/run_smoke.sh</pre>
         <button class="tab-btn" data-vendor="cross">Cross-Vendor Sweep</button>
       </div>
       <div class="vendor-panel" id="vendor-panel"></div>
+    </section>
+
+    <section id="outside-in">
+      <h2>Zero-Setup AWS Outside-In &amp; OSINT Probe (<code>agentic-aws-outside-in</code>)</h2>
+      <p class="sec-sub">See what an external autonomous attacker can discover using only an authorized 12-digit AWS Account ID and domain — zero IAM roles or credentials inside the target account. Combines all <strong>14 zero-name AWS cross-account public catalog APIs</strong> with <strong>crt.sh / CertSpotter CT logs</strong>, <strong>DNS-over-HTTPS CNAME/TXT enumeration</strong>, <strong>homepage S3 mining</strong>, <strong>dangling S3 takeover detection</strong>, and <strong>sample object-key correlation</strong>.</p>
+      <div class="install-grid">
+        <div class="card">
+          <h3>14 Zero-Name AWS Public Catalogs</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;">Queried externally from your own read-only probe profile using Account ID alone (no resource names required):</p>
+          <p style="font-family:var(--mono);font-size:12px;color:#cbd5e1;margin:0;line-height:1.7;">
+            EBS Snapshots · EC2 AMIs · EC2 FPGA · VPC PrivateLink · RDS Snapshots · Aurora Snapshots · DocumentDB Snapshots · Neptune Snapshots · Redshift Snapshots · SSM Public Docs · ECR Public Gallery · Serverless App Repo (SAR) · EC2 Image Builder · CloudFormation Public Registry
+          </p>
+        </div>
+        <div class="card">
+          <h3>crt.sh + DNS DoH + S3 Correlation</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;">Stdlib-only OSINT pipeline discovers non-guessable S3 buckets and chains them with AWS exposures:</p>
+          <p style="font-family:var(--mono);font-size:12px;color:#cbd5e1;margin:0;line-height:1.7;">
+            crt.sh &amp; CertSpotter CT subdomains → Cloudflare DoH CNAME/TXT → Web HTML S3 URLs → Dangling S3 CNAME Takeover (404 NoSuchBucket) → AllUsers &amp; AuthenticatedUsers listing (top 10 keys, never downloads contents)
+          </p>
+        </div>
+        <div class="card">
+          <h3>Run Locally or in Browser</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;">Run pure OSINT with zero AWS credentials or full 14-catalog + OSINT from your probe profile:</p>
+          <div class="code-wrap">
+            <pre id="code-outside-in">python3 agentic/skills/agentic-aws-outside-in/scripts/probe_aws_outside_in.py \
+  --account-id 123456789012 \
+  --domain example.com \
+  --org-prefix example \
+  --md-out outside_in_report.md</pre>
+            <button class="copy-btn" data-copy="code-outside-in">Copy</button>
+          </div>
+          <div style="margin-top:12px;">
+            <a href="https://agentic-threat-tester.transilience.dev" target="_blank" rel="noreferrer">Open Free Hosted Web Tester (agentic-threat-tester.transilience.dev) ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="rules">
@@ -327,6 +366,12 @@ python3 -m unittest discover -s agentic/tests -v</pre>
         desc: "Catches EC2 DryRun permission bursts, AccessDenied API sweeps, machine-speed GetCallerIdentity -> GetSecretValue/SendCommand chains, ARTEX CloudTrail UAs, and canary trips.",
         cli: `# 1. Safe read-only CloudTrail export\naws cloudtrail lookup-events --profile readonly --max-results 200 --output json > cloudtrail.json\n\n# 2. Normalize & run 11-rule detector\npython3 agentic/skills/agentic-logs-aws/scripts/normalize_aws.py -i cloudtrail.json -o aws.jsonl\npython3 agentic/skills/agentic-detections-core/scripts/detect_agentic.py -i aws.jsonl --md-out aws_report.md`,
         prompt: `Use $agentic-logs-aws to normalize ./cloudtrail.json and run $agentic-detections-core. Highlight any DryRun bursts, AccessDenied sweeps, or kill-chain compression and list what evidence is still needed before containment.`
+      },
+      outsidein: {
+        title: "AWS Outside-In Public Catalogs + crt.sh & DNS OSINT (agentic-aws-outside-in)",
+        desc: "Probes all 14 zero-name AWS cross-account public catalogs (EBS/AMI/RDS/Aurora/DocumentDB/Neptune/Redshift/SSM/PrivateLink/ECR Public/SAR/Image Builder/CloudFormation/FPGA) plus crt.sh/CertSpotter CT logs, DNS DoH CNAME/TXT, web S3 mining, dangling S3 CNAME takeovers, and sample object-key correlation.",
+        cli: `# Pure OSINT (stdlib only — zero AWS credentials)\npython3 agentic/skills/agentic-aws-outside-in/scripts/probe_aws_outside_in.py \\\n  --domain example.com --org-prefix example --osint-only --md-out osint_report.md\n\n# Full 14-catalog AWS + OSINT from your own read-only probe profile\npython3 agentic/skills/agentic-aws-outside-in/scripts/probe_aws_outside_in.py \\\n  --account-id 123456789012 --domain example.com --profile probe-readonly \\\n  --json-out outside_in.json --md-out outside_in.md`,
+        prompt: `Use $agentic-aws-outside-in to run an authorized outside-in probe for AWS account 123456789012 and domain example.com. Summarize Pass/Fail counts per category, attacker correlation chains from crt.sh/DNS/S3, and remaining Unknown visibility gaps.`
       },
       cloudflare: {
         title: "Cloudflare HTTP, WAF & Workers Logpush (agentic-logs-cloudflare)",
