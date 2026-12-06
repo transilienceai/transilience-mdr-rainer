@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic AWS Outside-In & OSINT Probe"
+  short_description: "Probe 14 zero-name AWS public catalogs + crt.sh, DNS DoH, web S3 mining, and S3 takeover correlation"
+  default_prompt: "Use $agentic-aws-outside-in to run an authorized outside-in AWS public catalog and crt.sh/DNS/S3 OSINT probe, summarize per-category Pass/Fail counts and attacker correlation chains, and highlight remaining Unknown visibility gaps."

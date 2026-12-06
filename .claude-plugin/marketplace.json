@@ -5,7 +5,7 @@
     {
       "name": "agentic-detections",
       "path": "agentic",
-      "description": "Core 11-rule behavioral + ThreatDefence agentic attack detection engine paired with modular vendor log skills for AWS CloudTrail/GuardDuty, Cloudflare WAF/HTTP, Azure/Entra ID, Okta System Log, and Endpoint/EDR telemetry.",
+      "description": "Core 11-rule behavioral + ThreatDefence agentic attack detection engine paired with modular vendor log skills (AWS, Cloudflare, Azure/Entra, Okta, Endpoint/EDR) and the zero-setup AWS outside-in public catalog + crt.sh/DNS/S3 OSINT probe.",
       "tags": [
         "agentic-ai",
         "artex",

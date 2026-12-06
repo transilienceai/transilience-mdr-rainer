@@ -1,7 +1,7 @@
 {
   "name": "agentic-detections",
   "version": "0.1.0",
-  "description": "Core behavioral + ThreatDefence agentic attack detection engine (ARTEX, AntiFox, HexStrike, CyberStrikeAI, Cairn, Hermes, Storm-0940) paired with modular vendor log skills for AWS, Cloudflare, Azure/Entra, Okta, and Endpoint/EDR telemetry.",
+  "description": "Core behavioral + ThreatDefence agentic attack detection engine (ARTEX, AntiFox, HexStrike, CyberStrikeAI, Cairn, Hermes, Storm-0940), modular vendor log skills (AWS, Cloudflare, Azure/Entra, Okta, Endpoint/EDR), and zero-setup AWS outside-in + crt.sh/DNS/S3 OSINT probe.",
   "author": {
     "name": "Transilience AI",
     "url": "https://github.com/transilienceai"
